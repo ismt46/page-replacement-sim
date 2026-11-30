@@ -1,5 +1,5 @@
 /**
- * fifo.js — First-In First-Out sayfa değiştirme  [Sprint 1: TAMAM]
+ * fifo.js — First-In First-Out sayfa değiştirme  [Sprint 1 — İsmet Karsız]
  * ------------------------------------------------------------
  * Bellek doluyken sayfa hatası olursa, belleğe EN ÖNCE giren
  * sayfa çıkarılır. Sıra bir kuyruk (queue) ile tutulur; sayfaya

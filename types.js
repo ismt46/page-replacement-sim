@@ -1,5 +1,5 @@
 /**
- * types.js — Projenin çekirdek veri yapıları
+ * types.js — Projenin çekirdek veri yapıları  [İsmet Karsız]
  * ------------------------------------------------------------
  * Bu dosya tüm ekip için "sözleşme"dir: algoritmalar (Üye A) bu
  * yapıları ÜRETİR, arayüz/animasyon (Üye B) ve testler/grafikler
@@ -26,11 +26,15 @@ var PageSim = (globalThis.PageSim = globalThis.PageSim || {});
  * @property {number|null}   evicted   Bellekten çıkarılan sayfa (yoksa null)
  * @property {number|null}   frameIndex Sayfanın yazıldığı / bulunduğu çerçeve
  * @property {string}        note      İnsan okuyabilir açıklama (animasyon altyazısı)
+ * @property {Object|null}   meta      Algoritmaya özel ek bilgi (final sürümü ile eklendi):
+ *                                     Clock → { refBits: [1,0,1], pointer: 2 }
+ *                                     LFU   → { counts: [3,1,2] }
+ *                                     Diğerleri → null
  */
 
 /**
  * @typedef {Object} SimulationResult  Bir algoritmanın tam çıktısı
- * @property {string}   algorithm      "FIFO" | "LRU" | "OPT" | ...
+ * @property {string}   algorithm      "FIFO" | "LRU" | "OPT" | "CLOCK" | "LFU"
  * @property {number[]} reference
  * @property {number}   frameCount
  * @property {Step[]}   steps
@@ -40,7 +44,7 @@ var PageSim = (globalThis.PageSim = globalThis.PageSim || {});
  */
 
 /** Yeni bir Step nesnesi oluşturur. frames dizisi kopyalanır (değişmezlik). */
-PageSim.createStep = function (index, page, frames, fault, evicted, frameIndex, note) {
+PageSim.createStep = function (index, page, frames, fault, evicted, frameIndex, note, meta) {
   return {
     index: index,
     page: page,
@@ -49,6 +53,7 @@ PageSim.createStep = function (index, page, frames, fault, evicted, frameIndex, 
     evicted: evicted === undefined ? null : evicted,
     frameIndex: frameIndex === undefined ? null : frameIndex,
     note: note || "",
+    meta: meta ? JSON.parse(JSON.stringify(meta)) : null, // kopya: sonraki adımlar bu adımı bozmasın
   };
 };
 
