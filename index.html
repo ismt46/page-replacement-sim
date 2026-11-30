@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="tr">
 <head>
+  <!-- index.html — Birsu Güler -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sayfa Değiştirme Simülatörü</title>
@@ -9,12 +10,13 @@
 <body>
   <header>
     <h1>Sayfa Değiştirme Algoritmaları Simülatörü</h1>
-    <p class="sub">BİM 361 İşletim Sistemleri · Sprint 1 PoC</p>
+    <p class="sub">BİM 361 İşletim Sistemleri · FIFO · LRU · Optimal · Clock · LFU</p>
   </header>
 
   <main>
-    <section class="controls">
-      <label>Referans dizisi
+    <!-- 1. GİRDİ -->
+    <section class="card controls">
+      <label class="grow">Referans dizisi
         <input id="reference" value="7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1">
       </label>
       <label>Çerçeve sayısı
@@ -23,32 +25,129 @@
       <label>Algoritma
         <select id="algorithm"></select>
       </label>
+      <label>Hazır örnek
+        <select id="preset">
+          <option value="">— seçin —</option>
+          <option value="7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1|3">Ders kitabı (Silberschatz)</option>
+          <option value="1 2 3 4 1 2 5 1 2 3 4 5|3">Belady anomalisi</option>
+          <option value="1 2 3 4 1 2 3 4 1 2 3 4|3">Döngü (LRU'nun kötü durumu)</option>
+          <option value="1 2 1 2 1 3 1 3 2 1 2 3|3">Yerellik (locality)</option>
+          <option value="1 2 3 4 5 6 7 8|3">Tekrarsız dizi (her adım hata)</option>
+          <option value="1 1 1 2 2 3 4 5 1 2 1 4|3">LRU ile LFU farkı</option>
+        </select>
+      </label>
       <div class="buttons">
         <button id="run">Çalıştır</button>
         <button id="random" class="secondary">Rastgele dizi</button>
-        <button id="belady" class="secondary">Belady örneği</button>
+      </div>
+    </section>
+    <p id="error" class="error" role="alert"></p>
+
+    <!-- 2. ADIM ADIM SİMÜLASYON -->
+    <section class="card">
+      <div class="section-head">
+        <h2>Adım adım simülasyon</h2>
+        <p id="summary" class="summary"></p>
+      </div>
+
+      <div class="player">
+        <button id="p-first" class="icon" title="Başa dön">⏮</button>
+        <button id="p-prev" class="icon" title="Önceki adım">◀</button>
+        <button id="p-play" class="play" title="Oynat / duraklat">▶ Oynat</button>
+        <button id="p-next" class="icon" title="Sonraki adım">▶</button>
+        <button id="p-last" class="icon" title="Sona git">⏭</button>
+        <label class="speed">Hız
+          <input id="p-speed" type="range" min="150" max="1500" step="50" value="700">
+        </label>
+        <span id="p-counter" class="counter"></span>
+      </div>
+
+      <div class="live">
+        <div>
+          <div class="live-label">Şu anki istek</div>
+          <div id="cur-page" class="cur-page">–</div>
+        </div>
+        <div class="grow">
+          <div class="live-label">Bellek (çerçeveler)</div>
+          <div id="memory"></div>
+        </div>
+        <div class="live-stats">
+          <div><span class="live-label">Hata</span><b id="live-faults" class="fault-text">0</b></div>
+          <div><span class="live-label">İsabet</span><b id="live-hits" class="hit-text">0</b></div>
+        </div>
+      </div>
+      <p id="caption" class="caption">Oynat'a basın ya da adım adım ilerleyin.</p>
+
+      <div id="output" class="table-wrap"></div>
+      <p class="legend">
+        <span class="sw sw-fault"></span> sayfa hatası (F)
+        <span class="sw sw-hit"></span> isabet (✓)
+        <span class="sw sw-new"></span> bu adımda yüklenen sayfa
+        <span class="legend-note">Clock: <b>R=</b> referans biti, <b>▲</b> ibre · LFU: <b>×n</b> kullanım sayısı</span>
+      </p>
+    </section>
+
+    <!-- 3. YAN YANA OYNATMA -->
+    <section class="card">
+      <div class="section-head">
+        <h2>Yan yana oynatma</h2>
+        <div class="mini-player">
+          <button id="s-prev" class="icon" title="Önceki adım">◀</button>
+          <button id="s-play" class="play small" title="Oynat / duraklat">▶ Oynat</button>
+          <button id="s-next" class="icon" title="Sonraki adım">▶</button>
+          <span id="s-counter" class="counter"></span>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:-6px">Aynı dizi, aynı adım: tüm algoritmaların belleği aynı anda. Yukarıdaki oynatıcıyla birlikte ilerler.</p>
+      <div id="side" class="side-grid"></div>
+    </section>
+
+    <!-- 4. KARŞILAŞTIRMA -->
+    <section class="card">
+      <div class="section-head"><h2>Algoritma karşılaştırması</h2><p class="muted" id="cmp-sub"></p></div>
+      <div class="two-col">
+        <div id="cmp-table"></div>
+        <div id="cmp-chart"></div>
       </div>
     </section>
 
-    <p id="error" class="error"></p>
-    <p id="summary" class="summary"></p>
-    <div id="output" class="table-wrap"></div>
+    <!-- 5. BELADY ANALİZİ -->
+    <section class="card">
+      <div class="section-head"><h2>Çerçeve sayısına göre hata (Belady analizi)</h2></div>
+      <div class="two-col wide-left">
+        <div id="belady-chart"></div>
+        <div id="belady-text" class="belady-text"></div>
+      </div>
+    </section>
 
-    <p class="legend">
-      <span class="sw sw-fault"></span> sayfa hatası (F)
-      <span class="sw sw-hit"></span> isabet (✓)
-      <span class="sw sw-new"></span> bu adımda yüklenen sayfa
-    </p>
+    <!-- 6. ÇIKTILAR -->
+    <section class="card">
+      <div class="section-head"><h2>Çıktılar ve log</h2></div>
+      <div class="buttons">
+        <button id="dl-log" class="secondary">Karşılaştırma raporu (.txt)</button>
+        <button id="dl-csv" class="secondary">Özet tablo (.csv)</button>
+        <button id="dl-steps" class="secondary">Adım tablosu (.csv)</button>
+      </div>
+      <details>
+        <summary>Çalışma logunu göster</summary>
+        <pre id="log"></pre>
+      </details>
+    </section>
   </main>
 
-  <!-- Yükleme sırası önemli: önce çekirdek, sonra algoritmalar, en son arayüz -->
+  <!-- Yükleme sırası önemli: çekirdek → algoritmalar → analiz → arayüz -->
   <script src="types.js"></script>
   <script src="parser.js"></script>
   <script src="simulator.js"></script>
   <script src="fifo.js"></script>
   <script src="lru.js"></script>
   <script src="optimal.js"></script>
+  <script src="clock.js"></script>
+  <script src="lfu.js"></script>
+  <script src="logger.js"></script>
+  <script src="chart.js"></script>
   <script src="table.js"></script>
+  <script src="player.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
