@@ -1,12 +1,12 @@
 {
   "name": "page-replacement-sim",
-  "version": "0.1.0",
-  "description": "Sayfa değiştirme algoritmaları (FIFO, LRU, Optimal) simülatörü — BİM 361",
+  "version": "1.0.0",
+  "description": "Sayfa değiştirme algoritmaları (FIFO, LRU, Optimal, Clock, LFU) simülatörü — BİM 361",
   "private": true,
   "scripts": {
     "test": "node run-tests.js",
     "demo": "node cli.js",
-    "start": "npx serve ."
+    "compare": "node cli.js \"1 2 3 4 1 2 5 1 2 3 4 5\" 3 --all --log"
   },
   "license": "MIT"
 }

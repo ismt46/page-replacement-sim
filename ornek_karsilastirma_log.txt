@@ -1,0 +1,103 @@
+SAYFA DEĞİŞTİRME KARŞILAŞTIRMA RAPORU
+Tarih      : 30.11.2026 22:08:19
+Dizi       : 1 2 3 4 1 2 5 1 2 3 4 5  (12 referans)
+Çerçeve    : 3
+
+Algoritma   Hata  İsabet   Hata %  İsabet %
+-------------------------------------------
+FIFO           9       3    %75.0     %25.0
+LRU           10       2    %83.3     %16.7
+OPT            7       5    %58.3     %41.7
+CLOCK          9       3    %75.0     %25.0
+LFU           10       2    %83.3     %16.7
+
+OPT'ye göre fazladan hata (OPT = teorik en iyi):
+  FIFO  +2
+  LRU   +3
+  CLOCK +2
+  LFU   +3
+
+BELADY TARAMASI (1..7 çerçeve, hata sayıları):
+  FIFO   12 12  9 10  5  5  5
+     ! ANOMALİ: 3 → 4 çerçeve, hata 9 → 10 (arttı)
+  LRU    12 12 10  8  5  5  5
+  OPT    12  9  7  6  5  5  5
+  CLOCK  12 12  9 10  5  5  5
+     ! ANOMALİ: 3 → 4 çerçeve, hata 9 → 10 (arttı)
+  LFU    12 12 10  8  5  5  5
+
+=== FIFO | 3 çerçeve | dizi: 1 2 3 4 1 2 5 1 2 3 4 5 ===
+[adım  1] sayfa= 1  FAULT  bellek=[1 . .]  çıkarılan=-  | 1 boş çerçeveye (#0) yüklendi
+[adım  2] sayfa= 2  FAULT  bellek=[1 2 .]  çıkarılan=-  | 2 boş çerçeveye (#1) yüklendi
+[adım  3] sayfa= 3  FAULT  bellek=[1 2 3]  çıkarılan=-  | 3 boş çerçeveye (#2) yüklendi
+[adım  4] sayfa= 4  FAULT  bellek=[4 2 3]  çıkarılan=1  | 1 çıkarıldı (en eski), yerine 4 geldi
+[adım  5] sayfa= 1  FAULT  bellek=[4 1 3]  çıkarılan=2  | 2 çıkarıldı (en eski), yerine 1 geldi
+[adım  6] sayfa= 2  FAULT  bellek=[4 1 2]  çıkarılan=3  | 3 çıkarıldı (en eski), yerine 2 geldi
+[adım  7] sayfa= 5  FAULT  bellek=[5 1 2]  çıkarılan=4  | 4 çıkarıldı (en eski), yerine 5 geldi
+[adım  8] sayfa= 1  HIT    bellek=[5 1 2]  çıkarılan=-  | 1 bellekte → isabet
+[adım  9] sayfa= 2  HIT    bellek=[5 1 2]  çıkarılan=-  | 2 bellekte → isabet
+[adım 10] sayfa= 3  FAULT  bellek=[5 3 2]  çıkarılan=1  | 1 çıkarıldı (en eski), yerine 3 geldi
+[adım 11] sayfa= 4  FAULT  bellek=[5 3 4]  çıkarılan=2  | 2 çıkarıldı (en eski), yerine 4 geldi
+[adım 12] sayfa= 5  HIT    bellek=[5 3 4]  çıkarılan=-  | 5 bellekte → isabet
+TOPLAM: 9 hata, 3 isabet, hata oranı %75.0 (zorunlu yükleme: 3, değiştirme: 6)
+
+=== LRU | 3 çerçeve | dizi: 1 2 3 4 1 2 5 1 2 3 4 5 ===
+[adım  1] sayfa= 1  FAULT  bellek=[1 . .]  çıkarılan=-  | 1 boş çerçeveye (#0) yüklendi
+[adım  2] sayfa= 2  FAULT  bellek=[1 2 .]  çıkarılan=-  | 2 boş çerçeveye (#1) yüklendi
+[adım  3] sayfa= 3  FAULT  bellek=[1 2 3]  çıkarılan=-  | 3 boş çerçeveye (#2) yüklendi
+[adım  4] sayfa= 4  FAULT  bellek=[4 2 3]  çıkarılan=1  | 1 çıkarıldı (3 adımdır kullanılmıyordu), yerine 4 geldi
+[adım  5] sayfa= 1  FAULT  bellek=[4 1 3]  çıkarılan=2  | 2 çıkarıldı (3 adımdır kullanılmıyordu), yerine 1 geldi
+[adım  6] sayfa= 2  FAULT  bellek=[4 1 2]  çıkarılan=3  | 3 çıkarıldı (3 adımdır kullanılmıyordu), yerine 2 geldi
+[adım  7] sayfa= 5  FAULT  bellek=[5 1 2]  çıkarılan=4  | 4 çıkarıldı (3 adımdır kullanılmıyordu), yerine 5 geldi
+[adım  8] sayfa= 1  HIT    bellek=[5 1 2]  çıkarılan=-  | 1 bellekte → isabet (son kullanım zamanı güncellendi)
+[adım  9] sayfa= 2  HIT    bellek=[5 1 2]  çıkarılan=-  | 2 bellekte → isabet (son kullanım zamanı güncellendi)
+[adım 10] sayfa= 3  FAULT  bellek=[3 1 2]  çıkarılan=5  | 5 çıkarıldı (3 adımdır kullanılmıyordu), yerine 3 geldi
+[adım 11] sayfa= 4  FAULT  bellek=[3 4 2]  çıkarılan=1  | 1 çıkarıldı (3 adımdır kullanılmıyordu), yerine 4 geldi
+[adım 12] sayfa= 5  FAULT  bellek=[3 4 5]  çıkarılan=2  | 2 çıkarıldı (3 adımdır kullanılmıyordu), yerine 5 geldi
+TOPLAM: 10 hata, 2 isabet, hata oranı %83.3 (zorunlu yükleme: 3, değiştirme: 7)
+
+=== OPT | 3 çerçeve | dizi: 1 2 3 4 1 2 5 1 2 3 4 5 ===
+[adım  1] sayfa= 1  FAULT  bellek=[1 . .]  çıkarılan=-  | 1 boş çerçeveye (#0) yüklendi
+[adım  2] sayfa= 2  FAULT  bellek=[1 2 .]  çıkarılan=-  | 2 boş çerçeveye (#1) yüklendi
+[adım  3] sayfa= 3  FAULT  bellek=[1 2 3]  çıkarılan=-  | 3 boş çerçeveye (#2) yüklendi
+[adım  4] sayfa= 4  FAULT  bellek=[1 2 4]  çıkarılan=3  | 3 çıkarıldı (10. adımda, en geç kullanılacak), yerine 4 geldi
+[adım  5] sayfa= 1  HIT    bellek=[1 2 4]  çıkarılan=-  | 1 bellekte → isabet
+[adım  6] sayfa= 2  HIT    bellek=[1 2 4]  çıkarılan=-  | 2 bellekte → isabet
+[adım  7] sayfa= 5  FAULT  bellek=[1 2 5]  çıkarılan=4  | 4 çıkarıldı (11. adımda, en geç kullanılacak), yerine 5 geldi
+[adım  8] sayfa= 1  HIT    bellek=[1 2 5]  çıkarılan=-  | 1 bellekte → isabet
+[adım  9] sayfa= 2  HIT    bellek=[1 2 5]  çıkarılan=-  | 2 bellekte → isabet
+[adım 10] sayfa= 3  FAULT  bellek=[3 2 5]  çıkarılan=1  | 1 çıkarıldı (bir daha hiç kullanılmayacak), yerine 3 geldi
+[adım 11] sayfa= 4  FAULT  bellek=[4 2 5]  çıkarılan=3  | 3 çıkarıldı (bir daha hiç kullanılmayacak), yerine 4 geldi
+[adım 12] sayfa= 5  HIT    bellek=[4 2 5]  çıkarılan=-  | 5 bellekte → isabet
+TOPLAM: 7 hata, 5 isabet, hata oranı %58.3 (zorunlu yükleme: 3, değiştirme: 4)
+
+=== CLOCK | 3 çerçeve | dizi: 1 2 3 4 1 2 5 1 2 3 4 5 ===
+[adım  1] sayfa= 1  FAULT  bellek=[1 . .]  çıkarılan=-  R=[1 0 0] ibre=1  | 1 boş çerçeveye (#0) yüklendi
+[adım  2] sayfa= 2  FAULT  bellek=[1 2 .]  çıkarılan=-  R=[1 1 0] ibre=2  | 2 boş çerçeveye (#1) yüklendi
+[adım  3] sayfa= 3  FAULT  bellek=[1 2 3]  çıkarılan=-  R=[1 1 1] ibre=0  | 3 boş çerçeveye (#2) yüklendi
+[adım  4] sayfa= 4  FAULT  bellek=[4 2 3]  çıkarılan=1  R=[1 0 0] ibre=1  | Tüm R bitleri 1'di: ibre tam tur atıp hepsini 0 yaptı; 1 çıkarıldı (R biti 0'dı), yerine 4 geldi
+[adım  5] sayfa= 1  FAULT  bellek=[4 1 3]  çıkarılan=2  R=[1 1 0] ibre=2  | 2 çıkarıldı (R biti 0'dı), yerine 1 geldi
+[adım  6] sayfa= 2  FAULT  bellek=[4 1 2]  çıkarılan=3  R=[1 1 1] ibre=0  | 3 çıkarıldı (R biti 0'dı), yerine 2 geldi
+[adım  7] sayfa= 5  FAULT  bellek=[5 1 2]  çıkarılan=4  R=[1 0 0] ibre=1  | Tüm R bitleri 1'di: ibre tam tur atıp hepsini 0 yaptı; 4 çıkarıldı (R biti 0'dı), yerine 5 geldi
+[adım  8] sayfa= 1  HIT    bellek=[5 1 2]  çıkarılan=-  R=[1 1 0] ibre=1  | 1 bellekte → isabet, R biti 1 yapıldı
+[adım  9] sayfa= 2  HIT    bellek=[5 1 2]  çıkarılan=-  R=[1 1 1] ibre=1  | 2 bellekte → isabet, R biti 1 yapıldı
+[adım 10] sayfa= 3  FAULT  bellek=[5 3 2]  çıkarılan=1  R=[0 1 0] ibre=2  | Tüm R bitleri 1'di: ibre tam tur atıp hepsini 0 yaptı; 1 çıkarıldı (R biti 0'dı), yerine 3 geldi
+[adım 11] sayfa= 4  FAULT  bellek=[5 3 4]  çıkarılan=2  R=[0 1 1] ibre=0  | 2 çıkarıldı (R biti 0'dı), yerine 4 geldi
+[adım 12] sayfa= 5  HIT    bellek=[5 3 4]  çıkarılan=-  R=[1 1 1] ibre=0  | 5 bellekte → isabet, R biti 1 yapıldı
+TOPLAM: 9 hata, 3 isabet, hata oranı %75.0 (zorunlu yükleme: 3, değiştirme: 6)
+
+=== LFU | 3 çerçeve | dizi: 1 2 3 4 1 2 5 1 2 3 4 5 ===
+[adım  1] sayfa= 1  FAULT  bellek=[1 . .]  çıkarılan=-  sayaç=[1 0 0]  | 1 boş çerçeveye (#0) yüklendi
+[adım  2] sayfa= 2  FAULT  bellek=[1 2 .]  çıkarılan=-  sayaç=[1 1 0]  | 2 boş çerçeveye (#1) yüklendi
+[adım  3] sayfa= 3  FAULT  bellek=[1 2 3]  çıkarılan=-  sayaç=[1 1 1]  | 3 boş çerçeveye (#2) yüklendi
+[adım  4] sayfa= 4  FAULT  bellek=[4 2 3]  çıkarılan=1  sayaç=[1 1 1]  | 1 çıkarıldı (en az kullanılan: 1 kez), yerine 4 geldi
+[adım  5] sayfa= 1  FAULT  bellek=[4 1 3]  çıkarılan=2  sayaç=[1 1 1]  | 2 çıkarıldı (en az kullanılan: 1 kez), yerine 1 geldi
+[adım  6] sayfa= 2  FAULT  bellek=[4 1 2]  çıkarılan=3  sayaç=[1 1 1]  | 3 çıkarıldı (en az kullanılan: 1 kez), yerine 2 geldi
+[adım  7] sayfa= 5  FAULT  bellek=[5 1 2]  çıkarılan=4  sayaç=[1 1 1]  | 4 çıkarıldı (en az kullanılan: 1 kez), yerine 5 geldi
+[adım  8] sayfa= 1  HIT    bellek=[5 1 2]  çıkarılan=-  sayaç=[1 2 1]  | 1 bellekte → isabet, sayacı 2 oldu
+[adım  9] sayfa= 2  HIT    bellek=[5 1 2]  çıkarılan=-  sayaç=[1 2 2]  | 2 bellekte → isabet, sayacı 2 oldu
+[adım 10] sayfa= 3  FAULT  bellek=[3 1 2]  çıkarılan=5  sayaç=[1 2 2]  | 5 çıkarıldı (en az kullanılan: 1 kez), yerine 3 geldi
+[adım 11] sayfa= 4  FAULT  bellek=[4 1 2]  çıkarılan=3  sayaç=[1 2 2]  | 3 çıkarıldı (en az kullanılan: 1 kez), yerine 4 geldi
+[adım 12] sayfa= 5  FAULT  bellek=[5 1 2]  çıkarılan=4  sayaç=[1 2 2]  | 4 çıkarıldı (en az kullanılan: 1 kez), yerine 5 geldi
+TOPLAM: 10 hata, 2 isabet, hata oranı %83.3 (zorunlu yükleme: 3, değiştirme: 7)
+
