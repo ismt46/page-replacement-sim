@@ -1,5 +1,5 @@
 /**
- * parser.js — Girdinin okunup hafızaya alınması
+ * parser.js — Girdinin okunup hafızaya alınması  [Sprint 1 — Tuğba Ölmez]
  * ------------------------------------------------------------
  * Kullanıcının yazdığı metni ("7 0 1 2, 0 3") doğrulanmış bir
  * SimulationInput nesnesine çevirir. Hatalı girdide açıklayıcı

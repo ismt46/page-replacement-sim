@@ -1,41 +1,33 @@
-# Görev Paylaşımı ve Sprint Planı
-
-> Hocaya "kim ne yaptı" sorusunun cevabı bu tablo + Git commit geçmişi olacak.
+# Görev Paylaşımı
 
 ## Roller
 
-| Üye | Rol | Ana sorumluluk |
-|---|---|---|
-| **Üye A** — İsmet Karsız | Algoritma geliştirici | FIFO, LRU, Optimal (+Clock/LFU), simülasyon motoru, adım verisi |
-| **Üye B** — Birsu Güler | Arayüz ve animasyon | Sayfa tasarımı, tablo, animasyon, oynatma kontrolleri |
-| **Üye C** — Tuğba Ölmez | Test, analiz, dokümantasyon | Test senaryoları, karşılaştırma grafiği, Belady demosu, rapor, sunum |
+| Üye | Rol |
+|---|---|
+| **İsmet Karsız** | Algoritmalar ve simülasyon motoru |
+| **Birsu Güler** | Arayüz, animasyon, modül entegrasyonu ve yayın |
+| **Tuğba Ölmez** | Girdi işleme, metrikler, grafikler, test ve dokümantasyon |
 
-Herkes en az bir başka üyenin Pull Request'ini inceler.
-
-## Sprint 1 (bugüne kadar) — ne yapıldı?
+## Sprint 1 — 1. ara değerlendirme (21 Ekim)
 
 | Üye | Teslim edilen | Dosyalar |
 |---|---|---|
-| Üye A | Çekirdek veri yapıları (Step, SimulationResult), simülasyon motoru, **çalışan FIFO** | `src/core/types.js`, `src/engine/simulator.js`, `src/algorithms/fifo.js`, LRU/OPT iskeletleri |
-| Üye B | Web sayfası iskeleti, giriş formu, **adım adım statik tablo** (hata kırmızı, isabet yeşil) | `index.html`, `css/style.css`, `src/ui/table.js`, `src/app.js` |
-| Üye C | Git deposu ve README, girdi okuma/doğrulama, rastgele dizi, **test altyapısı** (14 test geçiyor), konsol demosu | `README.md`, `src/core/parser.js`, `tests/run-tests.js`, `demo/cli.js` |
+| İsmet | Veri yapıları, simülasyon motoru, çalışan FIFO, LRU/OPT iskeletleri | `types.js`, `simulator.js`, `fifo.js` |
+| Birsu | Web sayfası, giriş formu, adım adım statik tablo | `index.html`, `style.css`, `table.js`, `app.js` |
+| Tuğba | Depo ve README, girdi okuma, test altyapısı (14 test), konsol demosu | `README.md`, `parser.js`, `run-tests.js`, `cli.js`, `node-loader.js` |
 
-**Mini demo (PoC):** Girdi dosyası/metni okunup `SimulationInput` olarak hafızaya alınıyor, FIFO çalıştırılıyor, adım adım tablo ve toplam hata sayısı gösteriliyor. Hem tarayıcıda (`index.html`) hem konsolda (`node demo/cli.js`) çalışıyor. Belady anomalisi FIFO ile şimdiden gösterilebiliyor (3 çerçeve → 9 hata, 4 çerçeve → 10 hata).
+## Sprint 2 — 2. ara değerlendirme (11 Kasım)
 
-## Sprint 2 (bir sonraki ara teslimat) — kim neyi teslim edecek?
-
-| Üye | Teslim edecek modül | Kabul ölçütü |
+| Üye | Teslim edilen | Dosyalar |
 |---|---|---|
-| Üye A | `lru.js` ve `optimal.js` | Ders kitabı dizisi, 3 çerçeve: LRU = 12, OPT = 9 hata; tüm testler geçer |
-| Üye B | Adım adım **animasyon** + oynatma kontrolleri (başlat, duraklat, ileri, geri, hız) | Aynı `steps` dizisi ileri ve geri oynatılabiliyor |
-| Üye C | LRU/OPT testleri, uç durum testleri (1 çerçeve, tekrar eden dizi, uzun dizi), **karşılaştırma ekranı taslağı** (`runAll` sonucu tablo) | Her algoritma için ≥ 3 elle çözülmüş örnek |
+| İsmet | LRU ve Optimal algoritmaları; Belady anomalisi tespiti | `lru.js`, `optimal.js`, `simulator.js` |
+| Birsu | Animasyon oynatıcı, bellek kutuları, karşılaştırma ve Belady bölümleri, modül entegrasyonu | `player.js`, `table.js`, `app.js`, `index.html`, `style.css` |
+| Tuğba | Metrikler ve log (txt/csv), SVG grafikler, konsolda `--all` ve `--log`, testler 14 → 32 | `logger.js`, `chart.js`, `cli.js`, `run-tests.js` |
 
-## Sprint 3 ve sonrası
+## Final teslimi
 
-| Üye | Modül |
-|---|---|
-| Üye A | Clock (Second Chance), LFU (isteğe bağlı); istatistik hesapları |
-| Üye B | Üç algoritmanın yan yana görünümü, Belady ekranı, mobil uyum |
-| Üye C | Chart.js ile hata sayısı / hata oranı grafiği, Belady grafiği (`faultsByFrameCount`), rapor ve sunum |
-
-Son: GitHub Pages yayını → hoca uygulamayı linkten açabilir.
+| Üye | Teslim edilen | Dosyalar |
+|---|---|---|
+| İsmet | Clock (İkinci Şans) ve LFU algoritmaları; Step'e algoritmaya özel `meta` alanı; yığın algoritması listesi | `clock.js`, `lfu.js`, `types.js`, `simulator.js` |
+| Birsu | Beş algoritmayı yan yana oynatma, Clock bitleri / ibre ve LFU sayaçlarının gösterimi, klavye kısayolları, yeni hazır örnekler, kullanım kılavuzu, GitHub Pages yayını | `app.js`, `table.js`, `index.html`, `style.css`, `KULLANIM_KILAVUZU.md` |
+| Tuğba | Clock ve LFU testleri, uç durum testleri (testler 32 → 42), loga R biti ve sayaç bilgisi, final README ve görev dağılımı | `run-tests.js`, `logger.js`, `cli.js`, `node-loader.js`, `README.md`, `GOREV_DAGILIMI.md` |
